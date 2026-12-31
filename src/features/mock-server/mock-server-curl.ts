@@ -1,6 +1,6 @@
 import { parseCurl } from '@/features/loop-api/utils/curl-parser';
 import { generateMockRouteId } from './mock-server-storage';
-import { type MockHttpMethod, type MockRouteDefinition, type MockRouteDraft } from './types';
+import { type MockHttpMethod, type MockRouteDraft } from './types';
 
 const isMockHttpMethod = (value: string): value is MockHttpMethod =>
   value === 'GET' || value === 'POST' || value === 'PUT' || value === 'PATCH' || value === 'DELETE' || value === 'ANY';
@@ -111,20 +111,4 @@ export const createMockRouteFromCurl = (curlCommand: string): MockRouteDraft => 
     responseBody: buildResponseBody(absoluteUrl, method, parsed.data ?? null, headers),
     notes: `Generated from cURL ${parsed.url}`,
   } satisfies MockRouteDraft;
-};
-
-export const createMockRouteDefinitionPreview = (curlCommand: string): MockRouteDefinition => {
-  const draft = createMockRouteFromCurl(curlCommand);
-  return {
-    id: draft.id,
-    name: draft.name,
-    enabled: draft.enabled,
-    method: draft.method,
-    pathPattern: draft.pathPattern,
-    status: draft.status,
-    delayMs: draft.delayMs,
-    responseHeaders: JSON.parse(draft.responseHeadersText) as Record<string, string>,
-    responseBody: draft.responseBody,
-    notes: draft.notes,
-  };
 };

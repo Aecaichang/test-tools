@@ -16,9 +16,6 @@ const matchesPattern = (pattern: string, pathname: string) => {
   return new RegExp(regexSource).test(normalizedPath);
 };
 
-export const matchesMockRoutePath = (pathPattern: string, pathname: string) =>
-  matchesPattern(pathPattern, pathname);
-
 export const findMatchingMockRoutesByPath = (
   routes: MockRouteDefinition[],
   pathname: string,

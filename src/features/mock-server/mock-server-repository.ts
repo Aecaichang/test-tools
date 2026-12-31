@@ -99,14 +99,3 @@ export const replaceMockServerStateInSupabase = async (state: MockServerState) =
   await upsertMockServerEnabledToSupabase(state.enabled);
   await replaceMockRoutesInSupabase(state.routes);
 };
-
-export const ensureMockRoutesSeeded = async (state: MockServerState) => {
-  const existingRoutes = await fetchMockRoutesFromSupabase();
-  if (existingRoutes.length > 0) return existingRoutes;
-
-  if (state.routes.length > 0) {
-    await replaceMockRoutesInSupabase(state.routes);
-  }
-
-  return state.routes;
-};

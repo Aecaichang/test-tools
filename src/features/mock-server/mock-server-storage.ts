@@ -1,6 +1,5 @@
 import { type MockRouteDefinition, type MockServerState } from './types';
 
-const ROUTE_STORAGE_KEY = 'test_tools_mock_server_enabled_v1';
 
 const createRouteId = () => `mock_${Math.random().toString(36).slice(2, 10)}`;
 
@@ -102,25 +101,6 @@ const createDefaultState = (): MockServerState => ({
   routes: createDefaultRoutes(),
 });
 
-const isBrowser = typeof window !== 'undefined';
-
 export const generateMockRouteId = () => createRouteId();
-
-export const getMockServerEnabledStorageKey = () => ROUTE_STORAGE_KEY;
-
-export const loadMockServerEnabled = (): boolean => {
-  if (!isBrowser) return false;
-
-  try {
-    return window.localStorage.getItem(ROUTE_STORAGE_KEY) === 'true';
-  } catch {
-    return false;
-  }
-};
-
-export const saveMockServerEnabled = (enabled: boolean) => {
-  if (!isBrowser) return;
-  window.localStorage.setItem(ROUTE_STORAGE_KEY, String(enabled));
-};
 
 export const createDefaultMockServerState = createDefaultState;
