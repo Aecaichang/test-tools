@@ -85,7 +85,7 @@ export const TesterPanel: React.FC<TesterPanelProps> = ({
               className="custom-scrollbar h-48 w-full resize-none rounded-2xl border border-border/60 bg-secondary/20 p-4 font-mono text-sm leading-relaxed outline-none transition-all focus:border-primary/20 focus:bg-background"
             />
             <Button
-              onClick={onParse}
+              onClick={() => onParse()}
               disabled={!curlInput || isRunning}
               className="absolute bottom-3 right-3 h-11 rounded-xl px-5 text-sm font-semibold shadow-sm"
             >
