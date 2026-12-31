@@ -35,7 +35,8 @@ export const useApiHistory = () => {
     success: boolean
   ) => {
     try {
-      await supabase.from('api_logs').insert({
+      // supabase-js returns the error instead of throwing it
+      const { error } = await supabase.from('api_logs').insert({
         url,
         method,
         headers,
@@ -44,6 +45,7 @@ export const useApiHistory = () => {
         response_data: response,
         success
       });
+      if (error) throw error;
     } catch (err) {
       console.error('Failed to log to Supabase:', err);
     }
